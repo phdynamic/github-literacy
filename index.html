@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub Foundations — Complete Training</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2128;
+    --border: #30363d;
+    --accent: #f78166;
+    --accent2: #79c0ff;
+    --accent3: #56d364;
+    --accent4: #e3b341;
+    --accent5: #d2a8ff;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --text-dim: #484f58;
+    --radius: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Lora', Georgia, serif; min-height: 100vh; overflow-x: hidden; }
+
+  /* HEADER */
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 60px; position: sticky; top: 0; z-index: 100; }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; color: var(--text); }
+  .logo svg { color: var(--accent); flex-shrink: 0; }
+  .progress-header { display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--text-muted); }
+  .progress-bar-wrap { width: 140px; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; transition: width 0.5s ease; }
+
+  /* LAYOUT */
+  .shell { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 60px); }
+
+  /* SIDEBAR */
+  nav { background: var(--surface); border-right: 1px solid var(--border); padding: 1.5rem 0; position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto; }
+  .nav-section-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-dim); padding: 0.4rem 1.25rem; margin-top: 0.75rem; }
+  .nav-item { display: flex; align-items: center; gap: 9px; padding: 0.5rem 1.25rem; cursor: pointer; font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 500; color: var(--text-muted); border-left: 3px solid transparent; transition: all 0.15s; user-select: none; }
+  .nav-item:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+  .nav-item.active { color: var(--accent2); border-left-color: var(--accent2); background: rgba(121,192,255,0.06); }
+  .nav-item.completed { color: var(--accent3); }
+  .nav-item.completed .nav-check { display: inline; }
+  .nav-check { display: none; margin-left: auto; font-size: 0.7rem; }
+  .nav-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); flex-shrink: 0; transition: background 0.2s; }
+  .nav-item.active .nav-dot { background: var(--accent2); box-shadow: 0 0 5px var(--accent2); }
+  .nav-item.completed .nav-dot { background: var(--accent3); }
+
+  /* MAIN */
+  main { padding: 2.5rem 3rem; max-width: 840px; }
+  .module-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 0.6rem; }
+  h1 { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; line-height: 1.15; margin-bottom: 0.4rem; }
+  .subtitle { font-size: 1rem; color: var(--text-muted); margin-bottom: 2rem; line-height: 1.65; }
+  h2 { font-family: 'Syne', sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--text); margin: 2.25rem 0 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
+  h2::before { content: ''; display: inline-block; width: 4px; height: 1.1em; background: var(--accent); border-radius: 2px; flex-shrink: 0; }
+  p { line-height: 1.8; margin-bottom: 0.9rem; color: var(--text); font-size: 0.95rem; }
+  code { font-family: 'IBM Plex Mono', monospace; font-size: 0.82em; color: var(--accent4); background: rgba(227,179,65,0.1); padding: 1px 5px; border-radius: 3px; }
+
+  /* CONCEPT GRID */
+  .concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin: 1.25rem 0; }
+  .concept-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem; transition: border-color 0.2s; }
+  .concept-card:hover { border-color: var(--accent2); }
+  .concept-icon { font-size: 1.3rem; margin-bottom: 0.4rem; }
+  .concept-card h3 { font-family: 'Syne', sans-serif; font-size: 0.88rem; font-weight: 700; color: var(--accent2); margin-bottom: 0.35rem; }
+  .concept-card p { font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; margin: 0; }
+
+  /* CODE BLOCKS */
+  .code-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 0.25rem; }
+  .code-block { background: #0d1117; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.4rem; margin: 0.85rem 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; line-height: 1.85; overflow-x: auto; }
+  .code-block .comment { color: #8b949e; font-style: italic; }
+  .code-block .cmd { color: var(--accent4); }
+  .code-block .flag { color: var(--accent2); }
+  .code-block .str { color: var(--accent3); }
+  .code-block .prompt { color: var(--accent); user-select: none; }
+  .code-block .key { color: var(--accent5); }
+  .code-block .val { color: var(--accent3); }
+
+  /* CALLOUTS */
+  .callout { border-radius: var(--radius); padding: 0.9rem 1.1rem; margin: 1.1rem 0; display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.88rem; line-height: 1.65; }
+  .callout-icon { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+  .callout.info { background: rgba(121,192,255,0.07); border: 1px solid rgba(121,192,255,0.2); }
+  .callout.info p { color: #a8d8ff; margin: 0; }
+  .callout.tip { background: rgba(86,211,100,0.07); border: 1px solid rgba(86,211,100,0.2); }
+  .callout.tip p { color: #a3e8ac; margin: 0; }
+  .callout.warn { background: rgba(227,179,65,0.07); border: 1px solid rgba(227,179,65,0.2); }
+  .callout.warn p { color: #f0d076; margin: 0; }
+  .callout.purple { background: rgba(210,168,255,0.07); border: 1px solid rgba(210,168,255,0.2); }
+  .callout.purple p { color: #e0c8ff; margin: 0; }
+
+  /* DIAGRAM */
+  .diagram { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.4rem; margin: 1.25rem 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.77rem; line-height: 2; overflow-x: auto; color: var(--text-muted); }
+  .diagram .hl { color: var(--accent2); font-weight: 500; }
+  .diagram .hl2 { color: var(--accent4); }
+  .diagram .hl3 { color: var(--accent3); }
+  .diagram .hl4 { color: var(--accent); }
+  .diagram .hl5 { color: var(--accent5); }
+
+  /* QUIZ */
+  .quiz-block { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; margin: 1.75rem 0; }
+  .quiz-block h3 { font-family: 'Syne', sans-serif; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent4); margin-bottom: 0.9rem; }
+  .quiz-q { font-size: 0.93rem; font-weight: 500; margin-bottom: 0.85rem; color: var(--text); font-family: 'Syne', sans-serif; }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.45rem; }
+  .quiz-option { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.9rem; cursor: pointer; font-size: 0.86rem; color: var(--text-muted); transition: all 0.15s; font-family: 'Lora', serif; }
+  .quiz-option:hover { border-color: var(--accent2); color: var(--text); }
+  .quiz-option.correct { background: rgba(86,211,100,0.1); border-color: var(--accent3); color: var(--accent3); }
+  .quiz-option.wrong { background: rgba(247,129,102,0.1); border-color: var(--accent); color: var(--accent); }
+  .quiz-feedback { margin-top: 0.65rem; font-size: 0.84rem; display: none; padding: 0.55rem 0.85rem; border-radius: 6px; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct { background: rgba(86,211,100,0.1); color: #a3e8ac; }
+  .quiz-feedback.wrong { background: rgba(247,129,102,0.1); color: #ffb8a8; }
+
+  /* STEPS */
+  .steps { margin: 1.25rem 0; }
+  .step { display: grid; grid-template-columns: 32px 1fr; gap: 0.9rem; margin-bottom: 1.25rem; }
+  .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--accent2); font-weight: 500; flex-shrink: 0; margin-top: 2px; }
+  .step-content h4 { font-family: 'Syne', sans-serif; font-size: 0.92rem; font-weight: 700; color: var(--text); margin-bottom: 0.25rem; }
+  .step-content p { font-size: 0.86rem; color: var(--text-muted); margin: 0; line-height: 1.65; }
+
+  /* GLOSSARY */
+  .glossary-item { display: grid; grid-template-columns: 155px 1fr; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--border); align-items: baseline; }
+  .glossary-item:last-child { border-bottom: none; }
+  .glossary-term { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; color: var(--accent2); font-weight: 500; }
+  .glossary-def { font-size: 0.86rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* NAV BUTTONS */
+  .module-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+  .btn { font-family: 'Syne', sans-serif; font-size: 0.83rem; font-weight: 700; padding: 0.6rem 1.25rem; border-radius: 6px; cursor: pointer; border: none; transition: all 0.15s; display: flex; align-items: center; gap: 0.45rem; }
+  .btn-primary { background: var(--accent2); color: #0d1117; }
+  .btn-primary:hover { background: #a5d6ff; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { color: var(--text); border-color: var(--text-muted); }
+  .btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none !important; }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* COMPLETE BANNER */
+  .complete-banner { background: linear-gradient(135deg, rgba(86,211,100,0.1), rgba(121,192,255,0.07)); border: 1px solid rgba(86,211,100,0.3); border-radius: var(--radius); padding: 1.4rem; text-align: center; margin: 1.75rem 0; }
+  .complete-banner h2 { font-family: 'Syne', sans-serif; font-size: 1.3rem; color: var(--accent3); justify-content: center; }
+  .complete-banner h2::before { display: none; }
+  .complete-banner p { color: var(--text-muted); margin: 0.4rem 0 0; font-size: 0.88rem; }
+
+  /* FEATURE TAG CHIPS */
+  .chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 1.25rem; }
+  .chip { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; padding: 3px 10px; border-radius: 20px; border: 1px solid; }
+  .chip-blue { color: var(--accent2); border-color: rgba(121,192,255,0.3); background: rgba(121,192,255,0.07); }
+  .chip-green { color: var(--accent3); border-color: rgba(86,211,100,0.3); background: rgba(86,211,100,0.07); }
+  .chip-orange { color: var(--accent4); border-color: rgba(227,179,65,0.3); background: rgba(227,179,65,0.07); }
+  .chip-red { color: var(--accent); border-color: rgba(247,129,102,0.3); background: rgba(247,129,102,0.07); }
+  .chip-purple { color: var(--accent5); border-color: rgba(210,168,255,0.3); background: rgba(210,168,255,0.07); }
+
+  /* YAML highlight */
+  .yaml .key { color: var(--accent2); }
+  .yaml .val { color: var(--accent3); }
+  .yaml .comment { color: #8b949e; font-style: italic; }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 768px) {
+    .shell { grid-template-columns: 1fr; }
+    nav { display: none; }
+    main { padding: 1.75rem 1.25rem; }
+    .concept-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 1.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+    </svg>
+    GitHub Foundations — Complete Training
+  </div>
+  <div class="progress-header">
+    <span id="progress-label">Module 1 of 13</span>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-fill" style="width:7.7%"></div>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<nav>
+  <div class="nav-section-label">Core Concepts</div>
+  <div class="nav-item active" onclick="goTo(0)" id="nav-0"><span class="nav-dot"></span>What Is GitHub?<span class="nav-check">✓</span></div>
+  <div class="nav-item" onclick="goTo(1)" id="nav-1"><span class="nav-dot"></span>Repositories<span class="nav-check">✓</span></div>
+  <div class="nav-item" onclick="goTo(2)" id="nav-2"><span class="nav-dot"></span>Branches & Commits<span class="nav-check">✓</span></div>
+  <div class="nav-item" onclick="goTo(3)" id="nav-3"><span class="nav-dot"></span>Pull Requests<span class="nav-check">✓</span></div>
+  <div class="nav-section-label">Project Management</div>
+  <div class="nav-item" onclick="goTo(4)" id="nav-4"><span class="nav-dot"></span>Issues & Labels<span class="nav-check">✓</span></div>
+  <div class="nav-item" onclick="goTo(5)" id="nav-5"><span class="nav-dot"></span>Projects & Boards<span class="nav-check">✓</span></div>
+  <div class="nav-item" onclick="goTo(6)" id="nav-6"><span class="nav-dot"></span>Wikis & Discussions<span class="nav-check">✓</span></div>
+  <div class="nav-section-label">Automation & Deployment</div>
+  <div class="nav-item" onclick="goTo(7)" id="nav-7"><span class="nav-dot"></span>GitHub Actions<span class="nav-check">✓</span></div>
+  <div class="nav-item" onclick="goTo(8)" id="nav-8"><span class="nav-dot"></span>GitHub Pages<span class="nav-check">✓</span></div>
+  <div class="nav-item" onclick="goTo(9)" id="nav-9"><span class="nav-dot"></span>Codespaces<span class="nav-check">✓</span></div>
+  <div class="nav-section-label">Security & Teams</div>
+  <div class="nav-item" onclick="goTo(10)" id="nav-10"><span class="nav-dot"></span>Security Features<span class="nav-check">✓</span></div>
+  <div class="nav-item" onclick="goTo(11)" id="nav-11"><span class="nav-dot"></span>Orgs, Teams & Copilot<span class="nav-check">✓</span></div>
+  <div class="nav-section-label">Reference</div>
+  <div class="nav-item" onclick="goTo(12)" id="nav-12"><span class="nav-dot"></span>Glossary & Commands<span class="nav-check">✓</span></div>
+</nav>
+<main>
+
+<!-- ══ MODULE 0: WHAT IS GITHUB ══ -->
+<div class="section active" id="sec-0">
+  <div class="module-tag">Module 01 — Foundations</div>
+  <h1>What Is GitHub?</h1>
+  <p class="subtitle">Before touching a single command, let's build the mental model that makes everything else click.</p>
+
+  <h2>The problem GitHub solves</h2>
+  <p>Imagine writing a long document with a teammate. You both make edits. You email versions back and forth. Soon you have <em>report_final.docx</em>, <em>report_final_v2.docx</em>, <em>report_ACTUAL_final.docx</em>. Which is correct? What changed? Who changed it?</p>
+  <p>Software projects face this problem at enormous scale — thousands of files, dozens of contributors, changes happening simultaneously. <strong>Version control</strong> is the solution. GitHub is the world's most popular platform built on top of a version control system called <strong>Git</strong>.</p>
+
+  <div class="callout info">
+    <span class="callout-icon">ℹ️</span>
+    <p><strong>Git vs. GitHub:</strong> Git is the underlying tool (software you run locally). GitHub is a web service that hosts your Git projects and adds collaboration features on top. They're related but distinct — like the difference between email and Gmail.</p>
+  </div>
+
+  <h2>Core vocabulary</h2>
+  <div class="concept-grid">
+    <div class="concept-card"><div class="concept-icon">📦</div><h3>Repository (Repo)</h3><p>A project folder that tracks every change ever made to every file inside it. A folder with a complete memory.</p></div>
+    <div class="concept-card"><div class="concept-icon">📸</div><h3>Commit</h3><p>A saved snapshot of your files at a specific moment. Every commit has a message explaining what changed and why.</p></div>
+    <div class="concept-card"><div class="concept-icon">🌿</div><h3>Branch</h3><p>A parallel copy of your project where you can experiment safely. Changes don't affect main until you deliberately merge them.</p></div>
+    <div class="concept-card"><div class="concept-icon">🤝</div><h3>Pull Request</h3><p>A formal request to merge your branch's changes into the main project. Opens a conversation for teammates to review your work.</p></div>
+  </div>
+
+  <h2>How it all connects</h2>
+  <div class="diagram">
+    <span class="hl">Your Computer</span>  ──────────────────────────────────────<br>
+    &nbsp;&nbsp;[ Write Code ]  →  <span class="hl2">git add</span>  →  <span class="hl2">git commit</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl2">git push</span>  →  <span class="hl">GitHub (Remote)</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl3">[ Teammates collaborate here ]</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl2">git pull</span>  ←──────────  <span class="hl4">[ Their changes come to you ]</span>
+  </div>
+
+  <div class="callout tip">
+    <span class="callout-icon">💡</span>
+    <p><strong>Mental model:</strong> GitHub is like Google Docs for code — but with superpowers. Everyone has a local copy, changes are tracked precisely, and you have tools to safely merge everyone's work.</p>
+  </div>
+
+  <div class="quiz-block">
+    <h3>✦ Check Your Understanding</h3>
+    <div class="quiz-q">What is the key difference between Git and GitHub?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" onclick="answer(this,false,'q0','Not quite — GitHub is a web platform, not a language. Git is the version control tool.')">GitHub is a programming language; Git is the editor.</div>
+      <div class="quiz-option" onclick="answer(this,true,'q0','Exactly. Git is the version control tool you run locally; GitHub is a web service that hosts Git projects and adds collaboration features.')">Git is the local version control tool; GitHub is a web platform built on top of Git.</div>
+      <div class="quiz-option" onclick="answer(this,false,'q0','They are related but separate. You can use Git entirely without GitHub.')">They are the same thing with different names.</div>
+    </div>
+    <div class="quiz-feedback" id="q0"></div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" disabled>← Previous</button>
+    <button class="btn btn-primary" onclick="goTo(1)">Repositories →</button>
+  </div>
+</div>
+
+<!-- ══ MODULE 1: REPOSITORIES ══ -->
+<div class="section" id="sec-1">
+  <div class="module-tag">Module 02 — Repositories</div>
+  <h1>Repositories</h1>
+  <p class="subtitle">A repository is the container for your entire project — code, history, issues, and all.</p>
+
+  <h2>Anatomy of a repository</h2>
+  <div class="concept-grid">
+    <div class="concept-card"><div class="concept-icon">📄</div><h3>Files & Folders</h3><p>The actual project contents. GitHub renders these in a browser with syntax highlighting for code files.</p></div>
+    <div class="concept-card"><div class="concept-icon">📋</div><h3>README.md</h3><p>A special file GitHub auto-renders on the main page. Convention is to explain what the project is and how to use it.</p></div>
+    <div class="concept-card"><div class="concept-icon">🕒</div><h3>Commit History</h3><p>A log of every snapshot ever saved. Browse backward in time to see exactly what the project looked like at any point.</p></div>
+    <div class="concept-card"><div class="concept-icon">🐛</div><h3>Issues</h3><p>A built-in task tracker for bugs, features, and questions. Issues can be linked directly to code changes.</p></div>
+  </div>
+
+  <h2>Creating your first repository</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Click "New" on your GitHub dashboard</h4><p>The green button in the top-left, or via the "+" menu in the header.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Name your repository</h4><p>Keep it lowercase, use hyphens for spaces (e.g., <code>my-first-project</code>). The name becomes part of the URL.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Choose Public or Private</h4><p>Public repos are visible to anyone. Private repos are only visible to you and invited collaborators.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Initialize with a README</h4><p>Check this box. It gives your repo its first commit so you can immediately clone it or start editing.</p></div></div>
+  </div>
+
+  <h2>Cloning — bringing it to your computer</h2>
+  <div class="code-label">Terminal</div>
+  <div class="code-block">
+    <span class="prompt">$</span> <span class="cmd">git clone</span> <span class="str">https://github.com/your-username/my-first-project.git</span><br>
+    <span class="comment"># Creates a local folder with the full project + history</span><br><br>
+    <span class="prompt">$</span> <span class="cmd">cd</span> my-first-project
+  </div>
+
+  <h2>Forking vs. Cloning</h2>
+  <div class="diagram">
+    <span class="hl">Fork</span>  — copies a repo <span class="hl2">on GitHub</span> under your account<br>
+    &nbsp;&nbsp;Used when you want to contribute to a project you don't own.<br>
+    &nbsp;&nbsp;Your fork is independent until you submit a PR back.<br><br>
+    <span class="hl">Clone</span>  — downloads a repo <span class="hl3">to your local machine</span><br>
+    &nbsp;&nbsp;Just copying from the cloud to your hard drive.<br>
+    &nbsp;&nbsp;Push changes back to GitHub to sync them.
+  </div>
+
+  <div class="callout tip">
+    <span class="callout-icon">💡</span>
+    <p>To contribute to an open-source project: <strong>Fork → Clone your fork → Make changes → Open a PR from your fork back to the original.</strong></p>
+  </div>
+
+  <div class="quiz-block">
+    <h3>✦ Check Your Understanding</h3>
+    <div class="quiz-q">You want to contribute to an open-source project you don't own. What should you do first?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" onclick="answer(this,false,'q1','Cloning brings the repo to your computer, but you\'d need a fork first to have somewhere to push your changes.')">Clone the original repository directly.</div>
+      <div class="quiz-option" onclick="answer(this,true,'q1','Correct! Fork first to get your own copy on GitHub, then clone your fork to work locally.')">Fork the repository to your account, then clone your fork.</div>
+      <div class="quiz-option" onclick="answer(this,false,'q1','Creating a new empty repo doesn\'t connect it to the original project at all.')">Create a new repository with the same name.</div>
+    </div>
+    <div class="quiz-feedback" id="q1"></div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="goTo(0)">← What Is GitHub?</button>
+    <button class="btn btn-primary" onclick="goTo(2)">Branches & Commits →</button>
+  </div>
+</div>
+
+<!-- ══ MODULE 2: BRANCHES & COMMITS ══ -->
+<div class="section" id="sec-2">
+  <div class="module-tag">Module 03 — Branches & Commits</div>
+  <h1>Branches & Commits</h1>
+  <p class="subtitle">Parallel timelines and precise change tracking — this is where Git's power really shows.</p>
+
+  <h2>Why branches exist</h2>
+  <p>The <strong>main</strong> branch is the stable, authoritative version of your project. You never want to experiment directly on it. Branches let you create a parallel copy to work in, keeping main safe until you're ready to merge.</p>
+
+  <div class="diagram">
+    &nbsp;&nbsp;main:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;●───●───●───────────────────●<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↘<br>
+    &nbsp;&nbsp;feature/login:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl2">●───●───●</span>&nbsp;&nbsp;← your work in progress<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↗<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl3">merged back when ready</span>
+  </div>
+
+  <h2>Creating and switching branches</h2>
+  <div class="code-label">Terminal</div>
+  <div class="code-block">
+    <span class="comment"># Create a branch AND switch to it (modern syntax)</span><br>
+    <span class="prompt">$</span> <span class="cmd">git switch</span> <span class="flag">-c</span> <span class="str">feature/add-login</span><br><br>
+    <span class="comment"># Switch back to main</span><br>
+    <span class="prompt">$</span> <span class="cmd">git switch</span> main<br><br>
+    <span class="comment"># List all branches (* = current)</span><br>
+    <span class="prompt">$</span> <span class="cmd">git branch</span>
+  </div>
+
+  <h2>The commit workflow</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Edit your files</h4><p>Work normally. Git watches but hasn't acted yet.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Stage changes (<code>git add</code>)</h4><p>Choose which files to include in your next commit. Staging lets you be intentional about what you group together.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Commit (<code>git commit</code>)</h4><p>Save the staged snapshot with a message. Now permanently in your local history.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Push (<code>git push</code>)</h4><p>Send your commits to GitHub. Until you push, changes only exist on your machine.</p></div></div>
+  </div>
+
+  <div class="code-label">Terminal — Full workflow</div>
+  <div class="code-block">
+    <span class="prompt">$</span> <span class="cmd">git status</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># see what's changed</span><br>
+    <span class="prompt">$</span> <span class="cmd">git add</span> <span class="flag">.</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># stage everything</span><br>
+    <span class="prompt">$</span> <span class="cmd">git commit</span> <span class="flag">-m</span> <span class="str">"Add login form"</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># commit</span><br>
+    <span class="prompt">$</span> <span class="cmd">git push</span> <span class="flag">-u</span> origin <span class="str">feature/add-login</span>&nbsp;&nbsp;<span class="comment"># push (first time)</span><br>
+    <span class="prompt">$</span> <span class="cmd">git push</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># push (after first time)</span>
+  </div>
+
+  <h2>Writing good commit messages</h2>
+  <div class="concept-grid">
+    <div class="concept-card" style="border-color:rgba(86,211,100,0.3)"><div class="concept-icon">✅</div><h3 style="color:var(--accent3)">Good</h3><p style="font-family:'IBM Plex Mono',monospace;font-size:0.78rem">"Add login form to homepage"<br>"Fix null pointer on user page"<br>"Update README with setup steps"</p></div>
+    <div class="concept-card" style="border-color:rgba(247,129,102,0.3)"><div class="concept-icon">❌</div><h3 style="color:var(--accent)">Avoid</h3><p style="font-family:'IBM Plex Mono',monospace;font-size:0.78rem">"stuff"<br>"fix"<br>"changed things again"<br>"asdfghjkl"</p></div>
+  </div>
+
+  <div class="quiz-block">
+    <h3>✦ Check Your Understanding</h3>
+    <div class="quiz-q">What does <code>git add .</code> do?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" onclick="answer(this,false,'q2','git add stages changes but doesn\'t save them permanently. You still need git commit.')">It saves all changes permanently to the repository history.</div>
+      <div class="quiz-option" onclick="answer(this,true,'q2','Correct. The dot means &quot;everything in the current directory.&quot; Staging prepares changes for the next commit without committing yet.')">It stages all changed files in the current directory for the next commit.</div>
+      <div class="quiz-option" onclick="answer(this,false,'q2','git push sends commits to GitHub. git add only stages files locally.')">It uploads all your files to GitHub.</div>
+    </div>
+    <div class="quiz-feedback" id="q2"></div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="goTo(1)">← Repositories</button>
+    <button class="btn btn-primary" onclick="goTo(3)">Pull Requests →</button>
+  </div>
+</div>
+
+<!-- ══ MODULE 3: PULL REQUESTS ══ -->
+<div class="section" id="sec-3">
+  <div class="module-tag">Module 04 — Collaboration</div>
+  <h1>Pull Requests</h1>
+  <p class="subtitle">The heartbeat of collaborative development — where code gets reviewed, discussed, and merged.</p>
+
+  <h2>What is a Pull Request?</h2>
+  <p>A <strong>Pull Request (PR)</strong> is a proposal to merge changes from one branch into another. It's not just a code operation — it's a conversation. Teammates review your work, leave comments, request changes, and ultimately approve the merge.</p>
+
+  <div class="callout info">
+    <span class="callout-icon">ℹ️</span>
+    <p>On GitLab these are called "Merge Requests" — same concept, different name.</p>
+  </div>
+
+  <h2>Opening a PR</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Push your branch to GitHub</h4><p>Your branch and commits need to be on GitHub before opening a PR.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>GitHub prompts you automatically</h4><p>After pushing a new branch, a yellow banner appears: <em>"Compare & pull request."</em> Click it, or use the Pull Requests tab → New pull request.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Set base → compare branches</h4><p><strong>Base</strong> is where you're merging INTO (usually <code>main</code>). <strong>Compare</strong> is your feature branch. GitHub shows a diff of exactly what will change.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Write a description and submit</h4><p>Explain what changed and why. Mention related issues. Good PR descriptions make reviews faster and serve as documentation later.</p></div></div>
+  </div>
+
+  <h2>The review cycle</h2>
+  <div class="concept-grid">
+    <div class="concept-card"><div class="concept-icon">💬</div><h3>Inline Comments</h3><p>Click any line in the diff to leave a targeted comment or suggestion on specific code.</p></div>
+    <div class="concept-card"><div class="concept-icon">🔄</div><h3>Request Changes</h3><p>Reviewer formally asks for modifications. Push new commits to the same branch — the PR updates automatically.</p></div>
+    <div class="concept-card"><div class="concept-icon">✅</div><h3>Approve</h3><p>Reviewer signs off. Once required approvals are met, the PR can be merged.</p></div>
+    <div class="concept-card"><div class="concept-icon">🔀</div><h3>Merge</h3><p>The branch's changes are incorporated into main. GitHub offers to delete the branch afterward — do it.</p></div>
+  </div>
+
+  <h2>Merge strategies</h2>
+  <div class="diagram">
+    <span class="hl">Merge Commit</span> (default) — preserves full branch history<br>
+    &nbsp;&nbsp;main: ●──●──●──<span class="hl3">M</span>  ← merge commit containing all your commits<br><br>
+    <span class="hl">Squash & Merge</span> — combines all commits into one, cleaner history<br>
+    &nbsp;&nbsp;main: ●──●──●──<span class="hl2">●</span>  ← one commit summarizing everything<br><br>
+    <span class="hl">Rebase & Merge</span> — replays your commits on top of main, linear history<br>
+    &nbsp;&nbsp;main: ●──●──●──<span class="hl4">●──●──●</span>  ← your commits appear inline
+  </div>
+
+  <div class="quiz-block">
+    <h3>✦ Check Your Understanding</h3>
+    <div class="quiz-q">A reviewer clicks "Request changes" on your PR. What should you do?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" onclick="answer(this,false,'q3','Closing and reopening loses the conversation history. The PR updates automatically when you push.')">Close the PR and open a new one with fixes.</div>
+      <div class="quiz-option" onclick="answer(this,true,'q3','Exactly right. Push new commits to the same branch and the PR reflects the updates automatically. Then re-request review.')">Make the changes locally, commit and push to the same branch. The PR updates automatically.</div>
+      <div class="quiz-option" onclick="answer(this,false,'q3','Merging with pending change requests is bad practice and most protected branches won\'t allow it.')">Merge the PR anyway — the reviewer\'s opinion is optional.</div>
+    </div>
+    <div class="quiz-feedback" id="q3"></div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="goTo(2)">← Branches & Commits</button>
+    <button class="btn btn-primary" onclick="goTo(4)">Issues & Labels →</button>
+  </div>
+</div>
+
+<!-- ══ MODULE 4: ISSUES & LABELS ══ -->
+<div class="section" id="sec-4">
+  <div class="module-tag">Module 05 — Project Management</div>
+  <h1>Issues & Labels</h1>
+  <p class="subtitle">GitHub's built-in task tracker — bugs, feature requests, questions, and to-dos all in one place.</p>
+
+  <h2>What is an Issue?</h2>
+  <p>An <strong>Issue</strong> is a trackable item in a repository. It could be a bug report, a feature request, a question, or any task that needs attention. Issues are more than notes — they're a full conversation thread with history, assignments, labels, and the ability to link directly to code changes.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card"><div class="concept-icon">🐛</div><h3>Bug Reports</h3><p>Document something broken. Good bug reports include steps to reproduce, expected vs. actual behavior, and environment details.</p></div>
+    <div class="concept-card"><div class="concept-icon">✨</div><h3>Feature Requests</h3><p>Propose new functionality. Anyone — including non-developers — can open a feature request to start the conversation.</p></div>
+    <div class="concept-card"><div class="concept-icon">❓</div><h3>Questions & Discussion</h3><p>Use issues to ask questions about the codebase. Many projects use them as lightweight discussion threads before work begins.</p></div>
+    <div class="concept-card"><div class="concept-icon">📋</div><h3>Task Tracking</h3><p>Break large pieces of work into individual issues. Use checklists inside issues to track sub-tasks.</p></div>
+  </div>
+
+  <h2>Anatomy of an Issue</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">📌</div><div class="step-content"><h4>Title & Description</h4><p>A clear title and detailed description. Many projects provide issue templates (stored in <code>.github/ISSUE_TEMPLATE/</code>) to standardize what reporters include.</p></div></div>
+    <div class="step"><div class="step-num">👤</div><div class="step-content"><h4>Assignees</h4><p>Who's responsible for resolving this? You can assign one or more people. Assignees see the issue in their personal dashboard.</p></div></div>
+    <div class="step"><div class="step-num">🏷️</div><div class="step-content"><h4>Labels</h4><p>Color-coded tags that categorize issues. Default labels include <code>bug</code>, <code>enhancement</code>, <code>documentation</code>, and <code>help wanted</code>. You can create custom ones.</p></div></div>
+    <div class="step"><div class="step-num">🎯</div><div class="step-content"><h4>Milestones</h4><p>Group issues into a target (like "v1.0 Release"). Milestones show a completion percentage as issues are closed.</p></div></div>
+  </div>
+
+  <h2>Closing Issues via Commits</h2>
+  <p>One of GitHub's most useful features: you can automatically close an issue when a commit or PR is merged by including a keyword in the commit message or PR description.</p>
+
+  <div class="code-label">Commit message or PR description</div>
+  <div class="code-block">
+    <span class="comment"># These keywords auto-close the referenced issue on merge:</span><br>
+    Closes <span class="str">#42</span><br>
+    Fixes <span class="str">#42</span><br>
+    Resolves <span class="str">#42</span><br><br>
+    <span class="comment"># Example commit message:</span><br>
+    <span class="str">"Fix null pointer on login page — closes #42"</span>
+  </div>
+
+  <div class="callout tip">
+    <span class="callout-icon">💡</span>
+    <p>When browsing GitHub, you can reference any issue or PR anywhere by typing <code>#</code> followed by its number. GitHub renders it as a live link and cross-links the two items automatically.</p>
+  </div>
+
+  <h2>Labels in depth</h2>
+  <p>Labels are fully customizable. A well-labeled issue backlog is much easier to filter, prioritize, and hand off. Common labeling systems use two dimensions:</p>
+
+  <div class="chip-row">
+    <span class="chip chip-red">bug</span>
+    <span class="chip chip-blue">enhancement</span>
+    <span class="chip chip-green">good first issue</span>
+    <span class="chip chip-orange">help wanted</span>
+    <span class="chip chip-purple">documentation</span>
+    <span class="chip chip-blue">question</span>
+    <span class="chip chip-red">wontfix</span>
+    <span class="chip chip-orange">priority: high</span>
+  </div>
+
+  <div class="callout info">
+    <span class="callout-icon">ℹ️</span>
+    <p>The <strong>"good first issue"</strong> label is a convention used by open-source projects worldwide to flag issues appropriate for new contributors. If you're looking to contribute to open source, filtering by this label is a great starting point.</p>
+  </div>
+
+  <div class="quiz-block">
+    <h3>✦ Check Your Understanding</h3>
+    <div class="quiz-q">What happens when you write "Fixes #17" in a pull request description and the PR is merged?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" onclick="answer(this,false,'q4','Labels aren\'t assigned this way — labels are added manually in the sidebar.')">Issue #17 gets labeled "fixed" automatically.</div>
+      <div class="quiz-option" onclick="answer(this,true,'q4','Correct! GitHub detects the keyword and automatically closes Issue #17 when the PR merges, and cross-links the two.')">Issue #17 is automatically closed and linked to the PR when it merges.</div>
+      <div class="quiz-option" onclick="answer(this,false,'q4','It creates a cross-reference link, but closing happens automatically — no manual step required.')">Nothing special happens; you still need to manually close Issue #17.</div>
+    </div>
+    <div class="quiz-feedback" id="q4"></div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="goTo(3)">← Pull Requests</button>
+    <button class="btn btn-primary" onclick="goTo(5)">Projects & Boards →</button>
+  </div>
+</div>
+
+<!-- ══ MODULE 5: PROJECTS & BOARDS ══ -->
+<div class="section" id="sec-5">
+  <div class="module-tag">Module 06 — Project Management</div>
+  <h1>Projects & Boards</h1>
+  <p class="subtitle">GitHub's built-in project management layer — kanban boards, tables, and roadmaps directly tied to your code.</p>
+
+  <h2>What are GitHub Projects?</h2>
+  <p>GitHub Projects is a flexible planning and tracking tool that lives inside GitHub. Unlike third-party tools like Jira or Trello, Projects is natively connected to your issues and pull requests — so when code moves, your board moves with it automatically.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card"><div class="concept-icon">📋</div><h3>Board View</h3><p>Classic kanban layout with columns like "To Do," "In Progress," and "Done." Drag cards between columns as work progresses.</p></div>
+    <div class="concept-card"><div class="concept-icon">📊</div><h3>Table View</h3><p>Spreadsheet-style view of all your issues and PRs. Add custom fields, sort, filter, and group by any attribute.</p></div>
+    <div class="concept-card"><div class="concept-icon">🗓️</div><h3>Roadmap View</h3><p>Timeline view showing when items are scheduled. Great for planning releases and communicating timelines to stakeholders.</p></div>
+    <div class="concept-card"><div class="concept-icon">📈</div><h3>Insights & Charts</h3><p>Built-in charts showing burn-up, velocity, and custom visualizations of your project data over time.</p></div>
+  </div>
+
+  <h2>Custom fields</h2>
+  <p>Beyond the defaults, you can add custom fields to track anything your team needs:</p>
+
+  <div class="chip-row">
+    <span class="chip chip-blue">Text</span>
+    <span class="chip chip-green">Number</span>
+    <span class="chip chip-orange">Date</span>
+    <span class="chip chip-purple">Single Select</span>
+    <span class="chip chip-red">Iteration / Sprint</span>
+  </div>
+
+  <p>For example, a team might add a <strong>Priority</strong> field (P0 / P1 / P2), an <strong>Estimate</strong> field (story points), and an <strong>Iteration</strong> field to track sprints. All fields appear inline in the table view and can be used to sort and filter.</p>
+
+  <h2>How Projects connects to Issues and PRs</h2>
+  <div class="diagram">
+    <span class="hl">Issue opened</span>  →  add to Project board as "To Do"<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+    <span class="hl2">PR opened</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→  card moves to "In Progress" (auto or manual)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+    <span class="hl3">PR merged</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→  issue auto-closes → card moves to "Done"<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+    <span class="hl4">Insights</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→  charts update in real time
+  </div>
+
+  <h2>Project vs. Repository scope</h2>
+  <div class="callout info">
+    <span class="callout-icon">ℹ️</span>
+    <p>Projects can be scoped to a <strong>single repository</strong> (tracking just that repo's issues) or to an <strong>organization</strong> (aggregating issues across multiple repos). Organization-level projects are powerful for teams running several related codebases.</p>
+  </div>
+
+  <h2>Automation</h2>
+  <p>Projects supports built-in workflow automation so cards move without manual intervention:</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">⚡</div><div class="step-content"><h4>Auto-add items</h4><p>Automatically add any newly opened issue or PR in a repository to your project board.</p></div></div>
+    <div class="step"><div class="step-num">⚡</div><div class="step-content"><h4>Auto-archive closed items</h4><p>Keep your board clean by automatically archiving issues when they close.</p></div></div>
+    <div class="step"><div class="step-num">⚡</div><div class="step-content"><h4>Custom workflows</h4><p>Define your own triggers using GitHub Actions to run more complex automations when project items change status.</p></div></div>
+  </div>
+
+  <div class="quiz-block">
+    <h3>✦ Check Your Understanding</h3>
+    <div class="quiz-q">What makes GitHub Projects different from standalone tools like Trello?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" onclick="answer(this,false,'q5','GitHub Projects does have those views, but that\'s not the defining differentiator.')">It has more view types (board, table, roadmap).</div>
+      <div class="quiz-option" onclick="answer(this,false,'q5','GitHub Projects is free to use, but that\'s not the most important distinguishing factor here.')">It is completely free to use.</div>
+      <div class="quiz-option" onclick="answer(this,true,'q5','Exactly. Because Projects is native to GitHub, issues and PRs update the board automatically — no sync, no integration to maintain.')">It is natively connected to issues and PRs, so the board updates automatically as code changes.</div>
+    </div>
+    <div class="quiz-feedback" id="q5"></div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="goTo(4)">← Issues & Labels</button>
+    <button class="btn btn-primary" onclick="goTo(6)">Wikis & Discussions →</button>
+  </div>
+</div>
+
+<!-- ══ MODULE 6: WIKIS & DISCUSSIONS ══ -->
+<div class="section" id="sec-6">
+  <div class="module-tag">Module 07 — Collaboration</div>
+  <h1>Wikis & Discussions</h1>
+  <p class="subtitle">Long-form documentation and community conversation — built right into your repository.</p>
+
+  <h2>GitHub Wikis</h2>
+  <p>Every GitHub repository can have a <strong>Wiki</strong> — a separate, linked space for documentation that lives alongside your code. Unlike README files (which live in the repo itself), a wiki is a standalone mini-website with its own navigation and page structure.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card"><div class="concept-icon">📚</div><h3>When to use a Wiki</h3><p>Extended documentation: architecture guides, API references, onboarding docs, runbooks, FAQs, or anything too long for a README.</p></div>
+    <div class="concept-card"><div class="concept-icon">✏️</div><h3>Editing</h3><p>Wikis can be edited directly in the browser using Markdown. They also have their own Git history — every edit is tracked.</p></div>
+    <div class="concept-card"><div class="concept-icon">🔒</div><h3>Access Control</h3><p>By default, anyone can edit a public repo's wiki. You can restrict editing to collaborators only in the repository settings.</p></div>
+    <div class="concept-card"><div class="concept-icon">🔗</div><h3>Clone a Wiki</h3><p>A wiki is actually its own Git repository. You can clone it locally, write pages in your editor, and push like any other repo.</p></div>
+  </div>
+
+  <div class="callout tip">
+    <span class="callout-icon">💡</span>
+    <p><strong>README vs. Wiki vs. Docs folder:</strong> README is the front door (what is this and how do I start?). The wiki is the library (deep documentation). A <code>docs/</code> folder in the repo is version-controlled with the code (good for API docs that change with releases).</p>
+  </div>
+
+  <h2>GitHub Discussions</h2>
+  <p><strong>Discussions</strong> is a community forum built into GitHub. Unlike Issues (which are task-oriented and meant to be closed), Discussions are open-ended conversations that may never have a definitive resolution.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card"><div class="concept-icon">💡</div><h3>Ideas</h3><p>Propose and explore ideas before they become formal issues. Great for early-stage brainstorming with your community.</p></div>
+    <div class="concept-card"><div class="concept-icon">❓</div><h3>Q&A</h3><p>Ask questions and mark answers. Works like Stack Overflow inside your project — the community votes and the best answer floats to the top.</p></div>
+    <div class="concept-card"><div class="concept-icon">📣</div><h3>Announcements</h3><p>Post project news, release notes, or roadmap updates. Maintainers can post; the community responds.</p></div>
+    <div class="concept-card"><div class="concept-icon">🗳️</div><h3>Polls</h3><p>Create a multiple-choice poll to gather community input on decisions quickly.</p></div>
+  </div>
+
+  <h2>Discussions vs. Issues — when to use which</h2>
+  <div class="diagram">
+    <span class="hl">Use an Issue when:</span><br>
+    &nbsp;&nbsp;• There is a specific bug to fix or task to complete<br>
+    &nbsp;&nbsp;• The item should be assigned, labeled, and closed when done<br>
+    &nbsp;&nbsp;• You want it to appear on a project board<br><br>
+    <span class="hl2">Use a Discussion when:</span><br>
+    &nbsp;&nbsp;• You have a question with no clear "correct" answer yet<br>
+    &nbsp;&nbsp;• You want community input or a brainstorm<br>
+    &nbsp;&nbsp;• The conversation may stay open indefinitely<br>
+    &nbsp;&nbsp;• You're making an announcement to the project community
+  </div>
+
+  <div class="callout info">
+    <span class="callout-icon">ℹ️</span>
+    <p>A Discussion can be <strong>converted to an Issue</strong> once the conversation crystallizes into an actionable task. This is a natural workflow: discuss → decide → issue → PR → close.</p>
+  </div>
+
+  <div class="quiz-block">
+    <h3>✦ Check Your Understanding</h3>
+    <div class="quiz-q">A user has a question about how your library works, but it's not necessarily a bug. Where should they post?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" onclick="answer(this,false,'q6','Issues are meant for actionable tasks with a defined resolution. Questions without a clear fix clutter the issue backlog.')">Open a new Issue with the "question" label.</div>
+      <div class="quiz-option" onclick="answer(this,true,'q6','Correct. Discussions are ideal for open-ended questions and community Q&A. The best answer can be marked as the accepted reply.')">Start a Discussion in the Q&A category.</div>
+      <div class="quiz-option" onclick="answer(this,false,'q6','The wiki is for documentation, not for real-time questions and answers.')">Add it to the Wiki.</div>
+    </div>
+    <div class="quiz-feedback" id="q6"></div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="goTo(5)">← Projects & Boards</button>
+    <button class="btn btn-primary" onclick="goTo(7)">GitHub Actions →</button>
+  </div>
+</div>
+
+<!-- ══ MODULE 7: GITHUB ACTIONS ══ -->
+<div class="section" id="sec-7">
+  <div class="module-tag">Module 08 — Automation</div>
+  <h1>GitHub Actions</h1>
+  <p class="subtitle">Automate anything that happens in your repository — testing, building, deploying, and more.</p>
+
+  <h2>What is GitHub Actions?</h2>
+  <p>GitHub Actions is a built-in automation platform that lets you run scripts and workflows in response to events in your repository. The most common use is <strong>CI/CD</strong> (Continuous Integration / Continuous Deployment) — automatically testing your code every time someone pushes a change.</p>
+
+  <div class="callout info">
+    <span class="callout-icon">ℹ️</span>
+    <p><strong>CI/CD simplified:</strong> CI (Continuous Integration) means every code change is automatically tested. CD (Continuous Deployment) means passing code is automatically shipped. Together, they catch bugs early and reduce manual deployment steps.</p>
+  </div>
+
+  <h2>Key concepts</h2>
+  <div class="concept-grid">
+    <div class="concept-card"><div class="concept-icon">⚡</div><h3>Workflow</h3><p>A YAML file stored in <code>.github/workflows/</code> that defines what to do and when. A repo can have multiple workflows.</p></div>
+    <div class="concept-card"><div class="concept-icon">🎯</div><h3>Trigger (on:)</h3><p>The event that starts a workflow. Common triggers: <code>push</code>, <code>pull_request</code>, <code>schedule</code> (cron), <code>workflow_dispatch</code> (manual button).</p></div>
+    <div class="concept-card"><div class="concept-icon">💼</div><h3>Job</h3><p>A set of steps that run together on the same machine. Jobs run in parallel by default, or you can make them depend on each other.</p></div>
+    <div class="concept-card"><div class="concept-icon">🔧</div><h3>Step</h3><p>An individual task inside a job — either a shell command or a pre-built "Action" from the GitHub Marketplace.</p></div>
+  </div>
+
+  <h2>A simple workflow example</h2>
+  <p>This workflow runs tests on every push and pull request:</p>
+
+  <div class="code-label">.github/workflows/test.yml</div>
+  <div class="code-block yaml">
+    <span class="key">name:</span> <span class="val">Run Tests</span><br><br>
+    <span class="key">on:</span><br>
+    &nbsp;&nbsp;<span class="key">push:</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">branches:</span> <span class="val">[ main ]</span><br>
+    &nbsp;&nbsp;<span class="key">pull_request:</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">branches:</span> <span class="val">[ main ]</span><br><br>
+    <span class="key">jobs:</span><br>
+    &nbsp;&nbsp;<span class="key">test:</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">runs-on:</span> <span class="val">ubuntu-latest</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">steps:</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># Step 1: check out the code</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <span class="key">uses:</span> <span class="val">actions/checkout@v4</span><br><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># Step 2: set up Node.js</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <span class="key">uses:</span> <span class="val">actions/setup-node@v4</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">with:</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">node-version:</span> <span class="val">'20'</span><br><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># Step 3: install deps and run tests</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <span class="key">run:</span> <span class="val">npm install</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <span class="key">run:</span> <span class="val">npm test</span>
+  </div>
+
+  <h2>The Actions Marketplace</h2>
+  <p>You don't have to write everything from scratch. The <strong>GitHub Marketplace</strong> has thousands of pre-built Actions contributed by the community and vendors. Common ones:</p>
+
+  <div class="chip-row">
+    <span class="chip chip-blue">actions/checkout</span>
+    <span class="chip chip-green">actions/setup-node</span>
+    <span class="chip chip-orange">actions/setup-python</span>
+    <span class="chip chip-purple">peaceiris/actions-gh-pages</span>
+    <span class="chip chip-red">docker/build-push-action</span>
+    <span class="chip chip-blue">codecov/codecov-action</span>
+  </div>
+
+  <h2>Common workflow use cases</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">🧪</div><div class="step-content"><h4>Run tests on every PR</h4><p>Catch bugs before they reach main. Combine with branch protection rules to block merges if tests fail.</p></div></div>
+    <div class="step"><div class="step-num">🚀</div><div class="step-content"><h4>Auto-deploy on merge to main</h4><p>Push to main → workflow fires → app deploys to staging or production. No manual steps.</p></div></div>
+    <div class="step"><div class="step-num">📦</div><div class="step-content"><h4>Publish packages</h4><p>When you tag a release, automatically build and publish to npm, PyPI, Docker Hub, etc.</p></div></div>
+    <div class="step"><div class="step-num">🔔</div><div class="step-content"><h4>Notifications & bots</h4><p>Post to Slack, assign reviewers, add labels, close stale issues — all automatically.</p></div></div>
+  </div>
+
+  <div class="callout warn">
+    <span class="callout-icon">⚠️</span>
+    <p>GitHub Actions uses YAML syntax, which is <strong>indentation-sensitive</strong>. A misplaced space will break a workflow. Use the built-in Actions editor in GitHub (which has syntax checking) or a YAML linter while learning.</p>
+  </div>
+
+  <div class="quiz-block">
+    <h3>✦ Check Your Understanding</h3>
+    <div class="quiz-q">Where does GitHub look for workflow files in your repository?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" onclick="answer(this,false,'q7','The root directory isn\'t where Actions looks. Workflow files need to be in a specific folder.')">In the root of the repository.</div>
+      <div class="quiz-option" onclick="answer(this,true,'q7','Correct. GitHub Actions automatically scans .github/workflows/ for any .yml files to treat as workflows.')">In the <code>.github/workflows/</code> directory.</div>
+      <div class="quiz-option" onclick="answer(this,false,'q7','There\'s no special scripts/ convention for GitHub Actions — you define workflows in .github/workflows/.')">In a <code>scripts/</code> folder.</div>
+    </div>
+    <div class="quiz-feedback" id="q7"></div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="goTo(6)">← Wikis & Discussions</button>
+    <button class="btn btn-primary" onclick="goTo(8)">GitHub Pages →</button>
+  </div>
+</div>
+
+<!-- ══ MODULE 8: GITHUB PAGES ══ -->
+<div class="section" id="sec-8">
+  <div class="module-tag">Module 09 — Deployment</div>
+  <h1>GitHub Pages</h1>
+  <p class="subtitle">Free static website hosting — straight from your repository, with zero infrastructure to manage.</p>
+
+  <h2>What is GitHub Pages?</h2>
+  <p>GitHub Pages is a free hosting service that turns files in a repository into a live website. It's designed for static content — HTML, CSS, JavaScript, and Markdown — and is perfect for documentation sites, project pages, personal portfolios, and simple web apps.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card"><div class="concept-icon">🌐</div><h3>Free Hosting</h3><p>No servers, no bills. GitHub hosts your site automatically. You get a URL like <code>username.github.io/repo-name</code>.</p></div>
+    <div class="concept-card"><div class="concept-icon">🔒</div><h3>HTTPS by Default</h3><p>All GitHub Pages sites are served over HTTPS automatically. You can also attach a custom domain.</p></div>
+    <div class="concept-card"><div class="concept-icon">⚡</div><h3>Auto-Deploy</h3><p>Push to the configured branch and your site updates automatically within seconds.</p></div>
+    <div class="concept-card"><div class="concept-icon">💎</div><h3>Jekyll Support</h3><p>GitHub natively supports Jekyll, a static site generator. Write in Markdown, get a styled website. Many open-source themes available.</p></div>
+  </div>
+
+  <h2>Setting up GitHub Pages</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Go to Repository Settings → Pages</h4><p>Found in the left sidebar of your repo's settings under "Code and automation."</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Choose a source</h4><p>Either a specific branch (e.g., <code>gh-pages</code> or <code>main</code>) and folder (<code>/root</code> or <code>/docs</code>), or a GitHub Actions workflow for more complex build steps.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><h4>GitHub builds and publishes</h4><p>Within a minute or two, your site is live at <code>https://username.github.io/repo-name</code>.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Optional: custom domain</h4><p>Point your own domain (e.g., <code>myproject.com</code>) to GitHub Pages by adding a CNAME file and configuring your DNS registrar.</p></div></div>
+  </div>
+
+  <h2>User vs. Project pages</h2>
+  <div class="diagram">
+    <span class="hl">User/Organization page</span><br>
+    &nbsp;&nbsp;Repo name: <span class="hl2">username.github.io</span><br>
+    &nbsp;&nbsp;URL: <span class="hl3">https://username.github.io</span><br>
+    &nbsp;&nbsp;One per GitHub account. Source must be the main branch.<br><br>
+    <span class="hl">Project page</span><br>
+    &nbsp;&nbsp;Repo name: anything (e.g., <span class="hl2">my-project</span>)<br>
+    &nbsp;&nbsp;URL: <span class="hl3">https://username.github.io/my-project</span><br>
+    &nbsp;&nbsp;Unlimited. Can use any branch or a gh-pages branch.
+  </div>
+
+  <div class="callout tip">
+    <span class="callout-icon">💡</span>
+    <p>GitHub Pages works great for deploying tools built with frameworks like React or Vue — set up an Actions workflow to build the app and push the compiled output to a <code>gh-pages</code> branch. This is exactly how many open-source documentation sites work.</p>
+  </div>
+
+  <div class="callout info">
+    <span class="callout-icon">ℹ️</span>
+    <p><strong>Limitation:</strong> GitHub Pages serves <em>static</em> files only. It can't run server-side code (Python, Node.js, databases). For dynamic apps, you'd deploy to services like Railway, Render, Vercel, or Fly.io instead.</p>
+  </div>
+
+  <div class="quiz-block">
+    <h3>✦ Check Your Understanding</h3>
+    <div class="quiz-q">What type of content can GitHub Pages host?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" onclick="answer(this,false,'q8','GitHub Pages cannot run server-side code or databases. It\'s static files only.')">Any web application, including ones with a database backend.</div>
+      <div class="quiz-option" onclick="answer(this,true,'q8','Correct. GitHub Pages is a static host — HTML, CSS, JavaScript, and assets. No server-side execution.')">Static files only: HTML, CSS, JavaScript, and Markdown-based sites.</div>
+      <div class="quiz-option" onclick="answer(this,false,'q8','GitHub Pages is a public-facing web host, not a file storage service like Google Drive.')">Only documentation files — not full websites.</div>
+    </div>
+    <div class="quiz-feedback" id="q8"></div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="goTo(7)">← GitHub Actions</button>
+    <button class="btn btn-primary" onclick="goTo(9)">Codespaces →</button>
+  </div>
+</div>
+
+<!-- ══ MODULE 9: CODESPACES ══ -->
+<div class="section" id="sec-9">
+  <div class="module-tag">Module 10 — Cloud Development</div>
+  <h1>GitHub Codespaces</h1>
+  <p class="subtitle">A full development environment in your browser — no local setup required.</p>
+
+  <h2>What is Codespaces?</h2>
+  <p>GitHub Codespaces is a cloud-hosted development environment. When you open a Codespace, GitHub spins up a virtual machine with VS Code running in your browser (or connected to your local VS Code). Your entire project is there, fully configured, ready to code — without installing anything on your computer.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card"><div class="concept-icon">☁️</div><h3>Cloud VM</h3><p>Your code runs on a Linux virtual machine in GitHub's cloud. You get a terminal, file system, and full compute power.</p></div>
+    <div class="concept-card"><div class="concept-icon">💻</div><h3>VS Code in Browser</h3><p>The full VS Code editor — extensions, themes, IntelliSense, debugger — runs right in your browser tab.</p></div>
+    <div class="concept-card"><div class="concept-icon">⚙️</div><h3>devcontainer.json</h3><p>A configuration file that defines exactly what software, extensions, and settings a Codespace should have. Checked into the repo so everyone gets the same environment.</p></div>
+    <div class="concept-card"><div class="concept-icon">🔄</div><h3>Port Forwarding</h3><p>Run a local dev server in your Codespace and Codespaces automatically forwards the port so you can access it in your browser.</p></div>
+  </div>
+
+  <h2>Starting a Codespace</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Click the green "Code" button on any repo</h4><p>Switch to the "Codespaces" tab and click "Create codespace on main."</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>GitHub provisions the environment</h4><p>Takes about 30–60 seconds. GitHub sets up the VM, installs dependencies (if defined), and opens VS Code.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Code normally</h4><p>Your changes are saved in the cloud. You can pause a Codespace and resume it later — it picks up exactly where you left off.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Push and close</h4><p>Commit and push your changes from within the Codespace using the integrated terminal or source control panel.</p></div></div>
+  </div>
+
+  <h2>devcontainer.json — defining your environment</h2>
+  <div class="code-label">.devcontainer/devcontainer.json</div>
+  <div class="code-block yaml">
+    {<br>
+    &nbsp;&nbsp;<span class="key">"name":</span> <span class="val">"Node.js Project"</span>,<br>
+    &nbsp;&nbsp;<span class="key">"image":</span> <span class="val">"mcr.microsoft.com/devcontainers/node:20"</span>,<br>
+    &nbsp;&nbsp;<span class="key">"extensions":</span> [<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="val">"dbaeumer.vscode-eslint"</span>,<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="val">"esbenp.prettier-vscode"</span><br>
+    &nbsp;&nbsp;],<br>
+    &nbsp;&nbsp;<span class="key">"postCreateCommand":</span> <span class="val">"npm install"</span><br>
+    }
+  </div>
+
+  <p>Anyone who opens a Codespace in this repo gets Node 20, ESLint, Prettier, and dependencies auto-installed — guaranteed identical environments.</p>
+
+  <div class="callout tip">
+    <span class="callout-icon">💡</span>
+    <p><strong>Great for:</strong> Onboarding new team members (no "works on my machine" issues), contributing to unfamiliar projects without polluting your local setup, and coding from any device — even a tablet.</p>
+  </div>
+
+  <div class="callout warn">
+    <span class="callout-icon">⚠️</span>
+    <p><strong>Pricing:</strong> Free accounts get 120 core-hours and 15 GB storage per month. After that, it's pay-as-you-go. Always stop (not delete) Codespaces when not using them to preserve state without burning hours.</p>
+  </div>
+
+  <div class="quiz-block">
+    <h3>✦ Check Your Understanding</h3>
+    <div class="quiz-q">What is the purpose of a <code>devcontainer.json</code> file?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" onclick="answer(this,false,'q9','devcontainer.json defines the development environment, not deployment configuration. That\'s separate.')">It configures how the app is deployed to production.</div>
+      <div class="quiz-option" onclick="answer(this,true,'q9','Exactly. devcontainer.json specifies the OS image, extensions, and setup commands so every developer gets an identical environment automatically.')">It defines the development environment (tools, extensions, setup commands) so every Codespace is configured identically.</div>
+      <div class="quiz-option" onclick="answer(this,false,'q9','devcontainer.json is specifically for the development environment, not the VS Code UI theme.')">It sets the VS Code theme and color preferences for the project.</div>
+    </div>
+    <div class="quiz-feedback" id="q9"></div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="goTo(8)">← GitHub Pages</button>
+    <button class="btn btn-primary" onclick="goTo(10)">Security Features →</button>
+  </div>
+</div>
+
+<!-- ══ MODULE 10: SECURITY ══ -->
+<div class="section" id="sec-10">
+  <div class="module-tag">Module 11 — Security</div>
+  <h1>Security Features</h1>
+  <p class="subtitle">GitHub has a deep security toolkit — from dependency scanning to secret detection — most of it free for public repos.</p>
+
+  <h2>The security tab</h2>
+  <p>Every GitHub repository has a <strong>Security</strong> tab (the shield icon). This is the hub for all security-related tooling. What you see there depends on your plan and repo visibility, but it includes:</p>
+
+  <div class="concept-grid">
+    <div class="concept-card"><div class="concept-icon">🤖</div><h3>Dependabot</h3><p>Automatically scans your dependencies for known vulnerabilities and opens PRs to update them. Free for all repos.</p></div>
+    <div class="concept-card"><div class="concept-icon">🔑</div><h3>Secret Scanning</h3><p>Scans your code and commit history for accidentally committed secrets (API keys, passwords, tokens). Alerts you immediately if found.</p></div>
+    <div class="concept-card"><div class="concept-icon">🔬</div><h3>Code Scanning</h3><p>Static analysis that finds security vulnerabilities and errors in your code using CodeQL or third-party tools. Runs as part of a workflow.</p></div>
+    <div class="concept-card"><div class="concept-icon">📊</div><h3>Dependency Graph</h3><p>A visual map of all your project's dependencies and their versions. The starting point for understanding your supply chain.</p></div>
+  </div>
+
+  <h2>Dependabot in detail</h2>
+  <p>Dependabot operates in three modes:</p>
+  <div class="steps">
+    <div class="step"><div class="step-num">🚨</div><div class="step-content"><h4>Security Alerts</h4><p>Notifies you when a dependency has a known CVE (vulnerability). Shown in the Security tab and in your notifications.</p></div></div>
+    <div class="step"><div class="step-num">🔄</div><div class="step-content"><h4>Security Updates</h4><p>Automatically opens a PR to update the vulnerable dependency to a safe version. You just review and merge.</p></div></div>
+    <div class="step"><div class="step-num">⬆️</div><div class="step-content"><h4>Version Updates</h4><p>Proactively keeps all your dependencies up to date on a schedule, not just when there's a security issue. Configured via <code>dependabot.yml</code>.</p></div></div>
+  </div>
+
+  <div class="callout warn">
+    <span class="callout-icon">⚠️</span>
+    <p><strong>Never commit secrets to a repository</strong> — not even temporarily. Secret scanning may catch them, but they're still in your git history. Use environment variables, <code>.env</code> files (listed in <code>.gitignore</code>), or GitHub's encrypted Secrets for sensitive values.</p>
+  </div>
+
+  <h2>GitHub Secrets (for Actions)</h2>
+  <p>When GitHub Actions workflows need to access API keys, passwords, or tokens, you store them as <strong>encrypted Secrets</strong> — never hardcoded in workflow files.</p>
+
+  <div class="code-label">Using a Secret in a workflow</div>
+  <div class="code-block yaml">
+    - <span class="key">name:</span> <span class="val">Deploy to server</span><br>
+    &nbsp;&nbsp;<span class="key">env:</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">DEPLOY_KEY:</span> <span class="val">${{ secrets.DEPLOY_KEY }}</span><br>
+    &nbsp;&nbsp;<span class="key">run:</span> <span class="val">./deploy.sh</span>
+  </div>
+
+  <p>Secrets are stored encrypted in GitHub and injected into workflow runs. They're never visible in logs or to other users — not even repository admins after creation.</p>
+
+  <h2>Branch Protection Rules</h2>
+  <p>Found in <strong>Settings → Branches</strong>, protection rules enforce quality gates on important branches:</p>
+
+  <div class="concept-grid">
+    <div class="concept-card"><div class="concept-icon">🚫</div><h3>Require PR reviews</h3><p>Block direct pushes to main; all changes must go through a reviewed PR. Require a minimum number of approvals.</p></div>
+    <div class="concept-card"><div class="concept-icon">✅</div><h3>Require status checks</h3><p>Prevent merging if CI tests fail. The green checkmark from Actions must pass before the Merge button activates.</p></div>
+    <div class="concept-card"><div class="concept-icon">📜</div><h3>Require signed commits</h3><p>All commits must be cryptographically signed with a GPG or SSH key, verifying they actually came from the stated author.</p></div>
+    <div class="concept-card"><div class="concept-icon">🔒</div><h3>Restrict who can push</h3><p>Allow only specific people, teams, or apps to push to the branch — everyone else is blocked.</p></div>
+  </div>
+
+  <div class="quiz-block">
+    <h3>✦ Check Your Understanding</h3>
+    <div class="quiz-q">You need an API key in your GitHub Actions workflow. What's the right approach?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" onclick="answer(this,false,'q10','Hardcoding secrets in workflow files exposes them to anyone with repo access and in version history.')">Hardcode the key directly in the workflow YAML file.</div>
+      <div class="quiz-option" onclick="answer(this,false,'q10','Putting secrets in README makes them public. Never store sensitive values in readable files committed to the repo.')">Put it in the README so team members can find it.</div>
+      <div class="quiz-option" onclick="answer(this,true,'q10','Correct. Store it in Settings → Secrets and reference it with ${{ secrets.YOUR_KEY_NAME }} in the workflow. It\'s encrypted and never exposed in logs.')">Store it as an encrypted Repository Secret and reference it in the workflow with <code>${{ secrets.KEY_NAME }}</code>.</div>
+    </div>
+    <div class="quiz-feedback" id="q10"></div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="goTo(9)">← Codespaces</button>
+    <button class="btn btn-primary" onclick="goTo(11)">Orgs, Teams & Copilot →</button>
+  </div>
+</div>
+
+<!-- ══ MODULE 11: ORGS, TEAMS, COPILOT, PROFILE ══ -->
+<div class="section" id="sec-11">
+  <div class="module-tag">Module 12 — Teams & AI</div>
+  <h1>Organizations, Teams & Copilot</h1>
+  <p class="subtitle">How teams collaborate at scale — plus GitHub's AI assistant and your developer profile.</p>
+
+  <h2>Organizations</h2>
+  <p>A GitHub <strong>Organization</strong> is a shared account that allows multiple people to collaborate across many repositories. Rather than everyone owning repos individually, the organization owns them — with granular access control for all members.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card"><div class="concept-icon">🏢</div><h3>Organization Account</h3><p>Companies, open-source projects, and teams use Orgs. Repos live under the org name (e.g., <code>github.com/facebook/react</code>).</p></div>
+    <div class="concept-card"><div class="concept-icon">👥</div><h3>Teams</h3><p>Sub-groups inside an org with their own permissions. E.g., "frontend team" has write access to UI repos; "security team" has read access to everything.</p></div>
+    <div class="concept-card"><div class="concept-icon">🔑</div><h3>Role-based Access</h3><p>Roles: Read, Triage, Write, Maintain, Admin. Assign at the repo or team level for fine-grained control.</p></div>
+    <div class="concept-card"><div class="concept-icon">📋</div><h3>Audit Log</h3><p>Organization owners can see a complete log of every action taken by every member — who changed what, when.</p></div>
+  </div>
+
+  <h2>CODEOWNERS</h2>
+  <p>A special file (<code>.github/CODEOWNERS</code>) that designates who automatically gets added as a reviewer when specific files or directories are changed in a PR:</p>
+
+  <div class="code-label">.github/CODEOWNERS</div>
+  <div class="code-block">
+    <span class="comment"># All JavaScript files → frontend team</span><br>
+    *.js&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">@myorg/frontend-team</span><br><br>
+    <span class="comment"># The security directory → security lead</span><br>
+    /security/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">@alice</span><br><br>
+    <span class="comment"># Docs folder → documentation team</span><br>
+    /docs/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">@myorg/docs-team</span>
+  </div>
+
+  <h2>GitHub Copilot</h2>
+  <p>GitHub Copilot is an AI coding assistant trained on billions of lines of public code. It integrates into your editor (VS Code, JetBrains, Neovim, and others) and suggests code completions, writes functions from comments, explains code, and helps find bugs.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card"><div class="concept-icon">✨</div><h3>Code Completion</h3><p>As you type, Copilot suggests the next lines or entire functions. Accept with Tab, cycle suggestions with Alt+], or ignore and keep typing.</p></div>
+    <div class="concept-card"><div class="concept-icon">💬</div><h3>Copilot Chat</h3><p>A chat interface inside your editor. Ask questions about your code, request refactors, ask for explanations, or get help debugging.</p></div>
+    <div class="concept-card"><div class="concept-icon">🔍</div><h3>PR Summaries</h3><p>Copilot can automatically generate a plain-English summary of what a PR changes — useful for reviewers and for writing PR descriptions.</p></div>
+    <div class="concept-card"><div class="concept-icon">🤖</div><h3>Copilot Agent</h3><p>Assign tasks to Copilot directly from an issue. It opens a draft PR, makes changes in the background, then requests your review.</p></div>
+  </div>
+
+  <div class="callout info">
+    <span class="callout-icon">ℹ️</span>
+    <p>Copilot is a paid feature (individual and business plans available) but free for verified students, teachers, and maintainers of popular open-source projects.</p>
+  </div>
+
+  <h2>Your GitHub Profile</h2>
+  <p>Your GitHub profile (<code>github.com/username</code>) is a public developer portfolio. Key elements:</p>
+
+  <div class="steps">
+    <div class="step"><div class="step-num">📊</div><div class="step-content"><h4>Contribution Graph</h4><p>The green heatmap showing your commit activity over the past year. Each square represents a day; darker = more contributions.</p></div></div>
+    <div class="step"><div class="step-num">📌</div><div class="step-content"><h4>Pinned Repositories</h4><p>Highlight up to 6 repos on your profile. Pin your best work so visitors immediately see what you're proud of.</p></div></div>
+    <div class="step"><div class="step-num">📝</div><div class="step-content"><h4>Profile README</h4><p>Create a repo named exactly <code>username/username</code> with a README.md — its contents appear at the top of your profile. Many developers use this for a custom bio, skills, or stats.</p></div></div>
+    <div class="step"><div class="step-num">🏆</div><div class="step-content"><h4>Achievements</h4><p>Badges for milestones like opening your first PR, being a sponsor, contributing during events like Hacktoberfest, and more.</p></div></div>
+  </div>
+
+  <div class="quiz-block">
+    <h3>✦ Check Your Understanding</h3>
+    <div class="quiz-q">What does a <code>CODEOWNERS</code> file do?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" onclick="answer(this,false,'q11','CODEOWNERS automates reviewer assignment — it doesn\'t restrict who can push or edit files.')">It prevents anyone except owners from editing specific files.</div>
+      <div class="quiz-option" onclick="answer(this,true,'q11','Correct. When files matching a CODEOWNERS pattern are changed in a PR, the designated owners are automatically added as required reviewers.')">It automatically requests review from designated people when specific files are changed in a PR.</div>
+      <div class="quiz-option" onclick="answer(this,false,'q11','CODEOWNERS is about review routing, not licensing. A LICENSE file handles copyright.')">It defines who holds the copyright for the code.</div>
+    </div>
+    <div class="quiz-feedback" id="q11"></div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="goTo(10)">← Security Features</button>
+    <button class="btn btn-primary" onclick="goTo(12)">Glossary & Commands →</button>
+  </div>
+</div>
+
+<!-- ══ MODULE 12: GLOSSARY ══ -->
+<div class="section" id="sec-12">
+  <div class="module-tag">Quick Reference</div>
+  <h1>Glossary & Commands</h1>
+  <p class="subtitle">Everything in one place. Bookmark this module as your go-to reference.</p>
+
+  <h2>Key Terms</h2>
+  <div class="glossary-item"><span class="glossary-term">repository</span><span class="glossary-def">A project folder tracked by Git, containing all files and their complete history.</span></div>
+  <div class="glossary-item"><span class="glossary-term">commit</span><span class="glossary-def">A saved snapshot of your project at a point in time. Has a unique hash ID and a message.</span></div>
+  <div class="glossary-item"><span class="glossary-term">branch</span><span class="glossary-def">A parallel line of development. Lets you work in isolation without affecting the main branch.</span></div>
+  <div class="glossary-item"><span class="glossary-term">main / master</span><span class="glossary-def">The default primary branch. Represents the stable, production-ready state of the project.</span></div>
+  <div class="glossary-item"><span class="glossary-term">pull request (PR)</span><span class="glossary-def">A proposal to merge a branch into another, used for code review and discussion before merging.</span></div>
+  <div class="glossary-item"><span class="glossary-term">merge</span><span class="glossary-def">Incorporating changes from one branch into another, combining their histories.</span></div>
+  <div class="glossary-item"><span class="glossary-term">clone</span><span class="glossary-def">Downloading a full copy of a remote repository (with all history) to your local machine.</span></div>
+  <div class="glossary-item"><span class="glossary-term">fork</span><span class="glossary-def">Creating your own copy of someone else's repository on GitHub, under your own account.</span></div>
+  <div class="glossary-item"><span class="glossary-term">remote / origin</span><span class="glossary-def">The version of a repository hosted on a server. "origin" is the default name for the remote you cloned from.</span></div>
+  <div class="glossary-item"><span class="glossary-term">staging area</span><span class="glossary-def">A holding area where you assemble changes before committing. Also called the "index."</span></div>
+  <div class="glossary-item"><span class="glossary-term">diff</span><span class="glossary-def">A visual comparison of changes between two versions — lines added (green) vs. removed (red).</span></div>
+  <div class="glossary-item"><span class="glossary-term">merge conflict</span><span class="glossary-def">When two branches modify the same section of a file differently. Git can't auto-merge; you resolve it manually.</span></div>
+  <div class="glossary-item"><span class="glossary-term">issue</span><span class="glossary-def">A trackable item (bug, feature request, task) with comments, labels, assignees, and a close state.</span></div>
+  <div class="glossary-item"><span class="glossary-term">label</span><span class="glossary-def">A colored tag on issues and PRs used to categorize and filter work.</span></div>
+  <div class="glossary-item"><span class="glossary-term">milestone</span><span class="glossary-def">A target grouping issues and PRs, with a due date and completion percentage.</span></div>
+  <div class="glossary-item"><span class="glossary-term">GitHub Actions</span><span class="glossary-def">GitHub's built-in automation platform for CI/CD and any event-driven workflow.</span></div>
+  <div class="glossary-item"><span class="glossary-term">workflow</span><span class="glossary-def">A YAML file in .github/workflows/ defining what automated steps to run and when.</span></div>
+  <div class="glossary-item"><span class="glossary-term">GitHub Pages</span><span class="glossary-def">Free static website hosting served directly from a repository.</span></div>
+  <div class="glossary-item"><span class="glossary-term">Codespaces</span><span class="glossary-def">Cloud-hosted development environments that run VS Code in the browser against a GitHub repo.</span></div>
+  <div class="glossary-item"><span class="glossary-term">Dependabot</span><span class="glossary-def">An automated tool that scans dependencies for vulnerabilities and opens PRs to update them.</span></div>
+  <div class="glossary-item"><span class="glossary-term">secret scanning</span><span class="glossary-def">GitHub feature that scans commits for accidentally committed API keys or credentials.</span></div>
+  <div class="glossary-item"><span class="glossary-term">CODEOWNERS</span><span class="glossary-def">A file mapping file paths to GitHub users who are auto-requested as reviewers for PRs touching those files.</span></div>
+  <div class="glossary-item"><span class="glossary-term">organization</span><span class="glossary-def">A shared GitHub account for teams, with repos, members, and role-based access control.</span></div>
+  <div class="glossary-item"><span class="glossary-term">GitHub Copilot</span><span class="glossary-def">An AI pair programmer that suggests code completions and answers questions inside your editor.</span></div>
+
+  <h2>Essential Git Commands</h2>
+  <div class="code-block">
+    <span class="comment"># ── SETUP ────────────────────────────────────────</span><br>
+    <span class="prompt">$</span> <span class="cmd">git config</span> <span class="flag">--global</span> user.name <span class="str">"Your Name"</span><br>
+    <span class="prompt">$</span> <span class="cmd">git config</span> <span class="flag">--global</span> user.email <span class="str">"you@email.com"</span><br><br>
+    <span class="comment"># ── STARTING ─────────────────────────────────────</span><br>
+    <span class="prompt">$</span> <span class="cmd">git init</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="comment"># init new local repo</span><br>
+    <span class="prompt">$</span> <span class="cmd">git clone</span> &lt;url&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="comment"># clone a remote repo locally</span><br><br>
+    <span class="comment"># ── DAILY WORK ───────────────────────────────────</span><br>
+    <span class="prompt">$</span> <span class="cmd">git status</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="comment"># see changed files</span><br>
+    <span class="prompt">$</span> <span class="cmd">git add</span> &lt;file&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="comment"># stage a file</span><br>
+    <span class="prompt">$</span> <span class="cmd">git add</span> .&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="comment"># stage all changes</span><br>
+    <span class="prompt">$</span> <span class="cmd">git commit</span> <span class="flag">-m</span> <span class="str">"msg"</span>&nbsp;&nbsp; <span class="comment"># commit with message</span><br>
+    <span class="prompt">$</span> <span class="cmd">git push</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="comment"># push to remote</span><br>
+    <span class="prompt">$</span> <span class="cmd">git pull</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="comment"># fetch + merge from remote</span><br><br>
+    <span class="comment"># ── BRANCHES ─────────────────────────────────────</span><br>
+    <span class="prompt">$</span> <span class="cmd">git branch</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="comment"># list branches</span><br>
+    <span class="prompt">$</span> <span class="cmd">git switch</span> <span class="flag">-c</span> &lt;name&gt;&nbsp; <span class="comment"># create + switch to branch</span><br>
+    <span class="prompt">$</span> <span class="cmd">git switch</span> &lt;name&gt;&nbsp;&nbsp;&nbsp;&nbsp; <span class="comment"># switch to existing branch</span><br>
+    <span class="prompt">$</span> <span class="cmd">git merge</span> &lt;branch&gt;&nbsp;&nbsp;&nbsp;&nbsp; <span class="comment"># merge branch into current</span><br>
+    <span class="prompt">$</span> <span class="cmd">git branch</span> <span class="flag">-d</span> &lt;name&gt;&nbsp; <span class="comment"># delete merged branch</span><br><br>
+    <span class="comment"># ── HISTORY ──────────────────────────────────────</span><br>
+    <span class="prompt">$</span> <span class="cmd">git log</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="comment"># full commit history</span><br>
+    <span class="prompt">$</span> <span class="cmd">git log</span> <span class="flag">--oneline</span>&nbsp;&nbsp;&nbsp;&nbsp; <span class="comment"># compact history view</span><br>
+    <span class="prompt">$</span> <span class="cmd">git diff</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="comment"># unstaged changes</span><br>
+    <span class="prompt">$</span> <span class="cmd">git diff</span> <span class="flag">--staged</span>&nbsp;&nbsp;&nbsp;&nbsp; <span class="comment"># staged changes</span><br><br>
+    <span class="comment"># ── UNDO ─────────────────────────────────────────</span><br>
+    <span class="prompt">$</span> <span class="cmd">git restore</span> &lt;file&gt;&nbsp;&nbsp;&nbsp; <span class="comment"># discard unstaged changes</span><br>
+    <span class="prompt">$</span> <span class="cmd">git restore</span> <span class="flag">--staged</span> &lt;file&gt; <span class="comment"># unstage a file</span><br>
+    <span class="prompt">$</span> <span class="cmd">git revert</span> &lt;hash&gt;&nbsp;&nbsp;&nbsp;&nbsp; <span class="comment"># undo a commit safely</span><br>
+    <span class="prompt">$</span> <span class="cmd">git stash</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="comment"># temporarily shelve changes</span><br>
+    <span class="prompt">$</span> <span class="cmd">git stash pop</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="comment"># restore stashed changes</span>
+  </div>
+
+  <div class="complete-banner">
+    <h2>🎉 Course Complete</h2>
+    <p>You've covered the full GitHub platform — from core version control through project management, automation, deployment, security, and AI tooling. You're ready to work in any modern software team.</p>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="goTo(11)">← Orgs, Teams & Copilot</button>
+    <button class="btn btn-primary" onclick="goTo(0)">↺ Back to Start</button>
+  </div>
+</div>
+
+</main>
+</div><!-- end shell -->
+
+<script>
+  let current = 0;
+  const total = 13;
+  const completed = new Set();
+
+  function goTo(idx) {
+    document.getElementById('sec-' + current).classList.remove('active');
+    document.getElementById('nav-' + current).classList.remove('active');
+    if (idx !== current) completed.add(current);
+
+    current = idx;
+    document.getElementById('sec-' + current).classList.add('active');
+
+    for (let i = 0; i < total; i++) {
+      const n = document.getElementById('nav-' + i);
+      if (!n) continue;
+      n.classList.remove('active', 'completed');
+      if (i === current) n.classList.add('active');
+      else if (completed.has(i)) n.classList.add('completed');
+    }
+
+    const pct = Math.round(((current + 1) / total) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-label').textContent = 'Module ' + (current + 1) + ' of ' + total;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function answer(el, correct, id, msg) {
+    el.parentElement.querySelectorAll('.quiz-option').forEach(s => { s.onclick = null; s.style.cursor = 'default'; });
+    el.classList.add(correct ? 'correct' : 'wrong');
+    const fb = document.getElementById(id);
+    fb.textContent = msg;
+    fb.className = 'quiz-feedback show ' + (correct ? 'correct' : 'wrong');
+  }
+</script>
+</body>
+</html>
